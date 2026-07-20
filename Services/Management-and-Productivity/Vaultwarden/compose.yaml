@@ -1,6 +1,3 @@
-# Vaultwarden - Self-hosted password manager
-# Host: Unit-01
-
 services:
   vaultwarden:
     image: vaultwarden/server:latest

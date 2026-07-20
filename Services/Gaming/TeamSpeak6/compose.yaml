@@ -1,6 +1,3 @@
-# TeamSpeak6 - Chat Server
-# Hosts - Unit-01
-
 services:
   teamspeak:
     image: teamspeaksystems/teamspeak6-server:latest
@@ -9,7 +6,7 @@ services:
     networks:
       - proxy
     ports:
-      - "9987:9987/udp"   # Voice Port
+      - "9987:9987/udp" # Voice Port
       - "30033:30033/tcp" # File Transfer
     volumes:
       - teamspeak-data:/var/tsserver

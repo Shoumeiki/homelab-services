@@ -1,6 +1,3 @@
-# AdGuard - Network-wide ad blocking and DNS filtering
-# Host: Unit-01
-
 services:
   adguard:
     image: adguard/adguardhome:latest

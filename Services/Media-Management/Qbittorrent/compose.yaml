@@ -1,6 +1,3 @@
-# Qbittorrent - Torrent Client with Mullvad VPN Protection
-# Host: Unit-01
-
 services:
   qbittorrent:
     image: binhex/arch-qbittorrentvpn:latest
@@ -12,9 +9,9 @@ services:
     networks:
       - proxy
     ports:
-      - 8081:8081        # WebUI
-      - 58946:58946      # Torrenting
-      - 58946:58946/udp  # Torrenting UDP
+      - 8081:8081 # WebUI
+      - 58946:58946 # Torrenting
+      - 58946:58946/udp # Torrenting UDP
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - ${DATA}/qbittorrent/config:/config

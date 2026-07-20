@@ -71,7 +71,6 @@ Automated media acquisition pipeline, routed through a VPN container.
 | **Deemix** | Unit-01 | Music downloader |
 | **Jellyfin** | Unit-02 | Media streaming server |
 | **qBittorrent** | Unit-01 | Torrent client with VPN |
-| **Tdarr** | Unit-02 | Media transcoding automation |
 
 ### Gaming
 | Service | Host | Description |

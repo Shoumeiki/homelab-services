@@ -1,6 +1,3 @@
-# Minecraft - Minecraft Game Server
-# Hosts - Unit-02
-
 services:
   minecraft:
     image: itzg/minecraft-server:java21

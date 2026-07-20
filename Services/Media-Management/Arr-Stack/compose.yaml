@@ -51,30 +51,17 @@ services:
     labels:
       caddy_0: prowlarr.${DOMAIN}
       caddy_0.reverse_proxy: "{{upstreams 9696}}"
-      caddy_1: animeradarr.${DOMAIN}
-      caddy_1.reverse_proxy: "{{upstreams 7879}}"
-      caddy_2: profilarr.${DOMAIN}
-      caddy_2.reverse_proxy: "{{upstreams 6868}}"
-      caddy_3: nzbget.${DOMAIN}
-      caddy_3.reverse_proxy: "{{upstreams 6789}}"
-      caddy_4: uhdradarr.${DOMAIN}
-      caddy_4.reverse_proxy: "{{upstreams 7979}}"
-      caddy_5: animesonarr.${DOMAIN}
-      caddy_5.reverse_proxy: "{{upstreams 8987}}"
-      caddy_7: radarr.${DOMAIN}
-      caddy_7.reverse_proxy: "{{upstreams 7878}}"
-      caddy_8: sonarr.${DOMAIN}
-      caddy_8.reverse_proxy: "{{upstreams 8989}}"
-      caddy_9: lidarr.${DOMAIN}
-      caddy_9.reverse_proxy: "{{upstreams 8686}}"
-      caddy_10: bazarr.${DOMAIN}
-      caddy_10.reverse_proxy: "{{upstreams 6767}}"
-      caddy_11: jellyseerr.${DOMAIN}
-      caddy_11.reverse_proxy: "{{upstreams 5055}}"
-      caddy_12: sabnzbd.${DOMAIN}
-      caddy_12.reverse_proxy: "{{upstreams 8080}}"
+      caddy_1: radarr.${DOMAIN}
+      caddy_1.reverse_proxy: "{{upstreams 7878}}"
+      caddy_2: sonarr.${DOMAIN}
+      caddy_2.reverse_proxy: "{{upstreams 8989}}"
+      caddy_3: bazarr.${DOMAIN}
+      caddy_3.reverse_proxy: "{{upstreams 6767}}"
+      caddy_4: jellyseerr.${DOMAIN}
+      caddy_4.reverse_proxy: "{{upstreams 5055}}"
+      caddy_5: sabnzbd.${DOMAIN}
+      caddy_5.reverse_proxy: "{{upstreams 8080}}"
 
-  # Indexer for All *arr Apps
   prowlarr:
     image: lscr.io/linuxserver/prowlarr:latest
     container_name: prowlarr
@@ -101,7 +88,6 @@ services:
   #     gluetun:
   #       condition: service_healthy
 
-  # Movie Management
   radarr:
     image: linuxserver/radarr:latest
     container_name: radarr
@@ -120,45 +106,6 @@ services:
       gluetun:
         condition: service_healthy
 
-  # Anime Movie Management
-  # anime-radarr:
-  #   image: linuxserver/radarr:latest
-  #   container_name: anime-radarr
-  #   restart: unless-stopped
-  #   network_mode: service:gluetun # use hostname animeradarr:7879
-  #   volumes:
-  #     - ${DATA}/anime-radarr/config:/config
-  #     - ${DOWNLOAD}/anime-radarr:/downloads
-  #     - ${MEDIA}/anime-movies:/movies
-  #   environment:
-  #     - TZ=${TZ}
-  #     - PUID=${PUID}
-  #     - PGID=${PGID}
-  #     - DOCKER_MODS=linuxserver/mods:radarr-striptracks
-  #   depends_on:
-  #     gluetun:
-  #       condition: service_healthy
-
-  # UHD Movie Management
-  # uhd-radarr:
-  #   image: linuxserver/radarr:latest
-  #   container_name: uhd-radarr
-  #   restart: unless-stopped
-  #   network_mode: service:gluetun # use hostname uhdradarr:7979
-  #   volumes:
-  #     - ${DATA}/uhd-radarr/config:/config
-  #     - ${DOWNLOAD}/uhd-radarr:/downloads
-  #     - ${MEDIA}/uhd-movies:/movies
-  #   environment:
-  #     - TZ=${TZ}
-  #     - PUID=${PUID}
-  #     - PGID=${PGID}
-  #     - DOCKER_MODS=linuxserver/mods:radarr-striptracks
-  #   depends_on:
-  #     gluetun:
-  #       condition: service_healthy
-
-  # Series Management
   sonarr:
     image: lscr.io/linuxserver/sonarr:latest
     container_name: sonarr
@@ -177,26 +124,6 @@ services:
       gluetun:
         condition: service_healthy
 
-  # Anime Series Management
-  # anime-sonarr:
-  #   image: lscr.io/linuxserver/sonarr:latest
-  #   container_name: anime-sonarr
-  #   restart: unless-stopped
-  #   network_mode: service:gluetun # use hostname animesonarr:8987
-  #   volumes:
-  #     - ${DATA}/anime-sonarr/config:/config
-  #     - ${DOWNLOAD}/anime-sonarr:/downloads
-  #     - ${MEDIA}/anime:/shows
-  #   environment:
-  #     - TZ=${TZ}
-  #     - PUID=${PUID}
-  #     - PGID=${PGID}
-  #     - DOCKER_MODS=linuxserver/mods:radarr-striptracks
-  #   depends_on:
-  #     gluetun:
-  #       condition: service_healthy
-
-  # Request management for Jellyfin users
   jellyseerr:
     image: fallenbagel/jellyseerr:latest
     container_name: jellyseerr
@@ -212,7 +139,6 @@ services:
       gluetun:
         condition: service_healthy
 
-  # Music Management
   # lidarr:
   #   image: lscr.io/linuxserver/lidarr:latest
   #   container_name: lidarr
@@ -230,7 +156,6 @@ services:
   #     gluetun:
   #       condition: service_healthy
 
-  # Custom Format and Profile Syncing
   # profilearr: # Only run when necessary
   #   image: santiagosayshey/profilarr:latest
   #   container_name: profilarr
@@ -246,7 +171,6 @@ services:
   #     gluetun:
   #       condition: service_healthy
 
-  # Subtitle Management
   bazarr:
     image: lscr.io/linuxserver/bazarr:latest
     container_name: bazarr
@@ -263,7 +187,6 @@ services:
       gluetun:
         condition: service_healthy
 
-  # Usenet Downloader
   sabnzbd:
     image: lscr.io/linuxserver/sabnzbd:latest
     container_name: sabnzbd

@@ -1,6 +1,3 @@
-# Forgejo - Self-hosted Git service
-# Hosts: Unit-01
-
 services:
   forgejo:
     image: codeberg.org/forgejo/forgejo:13
@@ -23,7 +20,7 @@ services:
       - FORGEJO_database_USER=forgejo
       - FORGEJO_database_PASSWD=${FORGEJO_DATABASE_PASSWORD}
     depends_on:
-    - forgejo-database
+      - forgejo-database
     labels:
       caddy: forgejo.${DOMAIN} git.${DOMAIN}
       caddy.reverse_proxy: "{{upstreams 3000}}"

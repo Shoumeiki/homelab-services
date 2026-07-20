@@ -1,7 +1,3 @@
-# Game server tunnel agent
-# Hosts - Unit-01
-
-
 services:
   playit:
     image: ghcr.io/playit-cloud/playit-agent:latest

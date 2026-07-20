@@ -1,6 +1,3 @@
-# Wireguard - VPN tunnel for secure remote access to your network
-# Host: Unit-01
-
 services:
   wireguard:
     image: ghcr.io/wg-easy/wg-easy:latest
@@ -11,15 +8,13 @@ services:
       - NET_ADMIN
       - SYS_MODULE
     networks:
-    #   wireguard:
-    #     ipv4_address: 10.42.42.42
       - proxy
     ports:
       - 51820:51820/udp
       - 51821:51821/tcp
     volumes:
-    - /lib/modules:/lib/modules:ro
-    - ${DATA}/wireguard:/etc/wireguard
+      - /lib/modules:/lib/modules:ro
+      - ${DATA}/wireguard:/etc/wireguard
     environment:
       - INSECURE=false
       - PORT=51821
@@ -35,13 +30,5 @@ services:
       caddy.reverse_proxy: "{{upstreams 51821}}"
 
 networks:
-  # wireguard:
-  #   driver: bridge
-  #  enable_ipv6: true
-  #   ipam:
-  #     driver: default
-  #     config:
-  #       - subnet: 10.42.42.0/24
-  #       - subnet: fdcc:ad94:bacf:61a3::/64
   proxy:
     external: true
