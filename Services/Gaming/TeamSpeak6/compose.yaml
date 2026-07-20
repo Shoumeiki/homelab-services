@@ -1,0 +1,31 @@
+# TeamSpeak6 - Chat Server
+# Hosts - Unit-01
+
+services:
+  teamspeak:
+    image: teamspeaksystems/teamspeak6-server:latest
+    container_name: teamspeak
+    restart: unless-stopped
+    networks:
+      - proxy
+    ports:
+      - "9987:9987/udp"   # Voice Port
+      - "30033:30033/tcp" # File Transfer
+    volumes:
+      - teamspeak-data:/var/tsserver
+    environment:
+      - TZ=${TZ}
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TSSERVER_LICENSE_ACCEPTED=accept
+    labels:
+      caddy: teamspeak.${DOMAIN}
+      caddy.reverse_proxy: "{{upstreams 9987}}"
+
+volumes:
+  teamspeak-data:
+    name: teamspeak-data
+
+networks:
+  proxy:
+    external: true

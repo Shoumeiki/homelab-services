@@ -1,0 +1,62 @@
+# Minecraft - Minecraft Game Server
+# Hosts - Unit-02
+
+services:
+  minecraft:
+    image: itzg/minecraft-server:java21
+    container_name: minecraft
+    pull_policy: if_not_present
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+    volumes:
+      - ${DATA}/minecraft:/data
+    environment:
+      TZ: "${TZ}"
+      UID: "${PUID}"
+      GID: "${PGID}"
+      EULA: "TRUE"
+      VERSION: "1.21.11"
+      TYPE: "FABRIC"
+      MEMORY: "8192M"
+      MAX_PLAYERS: "10"
+      MOTD: "T-Girl Hell"
+      ICON: "https://i.imgur.com/Yw8KZuu.jpeg"
+      ONLINE_MODE: "true"
+      USE_AIKAR_FLAGS: "false"
+      USE_MEOWICE_FLAGS: "true"
+      DIFFICULTY: "3"
+      FORCE_GAMEMODE: "true"
+      SIMULATION_DISTANCE: "12"
+      VIEW_DISTANCE: "16"
+      SEED: "888880777356331877"
+      LEVEL: "T-Girl-Hell"
+      OPS: |-
+        Shoumeiki
+      MODRINTH_PROJECTS: |-
+        cloth-config:21.11.153+fabric
+        fabric-api:0.141.3+1.21.11
+        sha1runtime:1.4.1
+        viafabric:0.4.21+138-1.14-1.21
+        datapack-injector:fabric-1.0.0+1.21.11
+        ferrite-core:8.2.0-fabric
+        c2me-fabric:0.3.6.0.0
+        noisiumforked:2.8.3+mc1.21.11
+        krypton:0.2.10
+        lithium:mc1.21.11-0.21.2-fabric
+        servercore:1.5.15+1.21.11
+        clumps:29.0.0.1
+        chunky:1.4.55
+        alternate-current:mc1.21.11-1.9.0
+        tabtps:1.3.30
+        view-distance-fix:fabric-1.21.11-1.0.2
+        inventory-sorting:2.1.4+fabric-1.21.11
+        enchantment-descriptions:21.11.1
+        villager-names-serilum:1.21.11-8.3-fabric+forge+neo
+      MODRINTH_DOWNLOAD_DEPENDENCIES: "optional"
+      VANILLATWEAKS_SHARECODE: "2sTVPM"
+    deploy:
+      resources:
+        limits:
+          memory: 10g

@@ -1,0 +1,47 @@
+# Forgejo - Self-hosted Git service
+# Hosts: Unit-01
+
+services:
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:13
+    container_name: forgejo
+    hostname: forgejo
+    restart: unless-stopped
+    networks:
+      - proxy
+    ports:
+      - 3001:3000
+    volumes:
+      - ${DATA}/forgejo/data:/data
+    environment:
+      - TZ=${TZ}
+      - USER_UID=1001
+      - USER_GID=102
+      - FORGEJO_database_DB_TYPE=postgres
+      - FORGEJO_database_HOST=forgejo-database:5432
+      - FORGEJO_database_NAME=forgejo
+      - FORGEJO_database_USER=forgejo
+      - FORGEJO_database_PASSWD=${FORGEJO_DATABASE_PASSWORD}
+    depends_on:
+    - forgejo-database
+    labels:
+      caddy: forgejo.${DOMAIN} git.${DOMAIN}
+      caddy.reverse_proxy: "{{upstreams 3000}}"
+
+  forgejo-database:
+    image: postgres:17.5
+    container_name: forgejo-database
+    hostname: forgejo-database
+    restart: unless-stopped
+    networks:
+      - proxy
+    environment:
+      - POSTGRES_DB=forgejo
+      - POSTGRES_USER=forgejo
+      - POSTGRES_PASSWORD=${FORGEJO_DATABASE_PASSWORD}
+    volumes:
+      - ${DATA}/forgejo/database:/var/lib/postgresql/data
+
+networks:
+  proxy:
+    external: true

@@ -1,0 +1,14 @@
+# Game server tunnel agent
+# Hosts - Unit-01
+
+
+services:
+  playit:
+    image: ghcr.io/playit-cloud/playit-agent:latest
+    container_name: playit
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ${DATA}/playit:/app/config
+    environment:
+      - SECRET_KEY=${SECRET_KEY}

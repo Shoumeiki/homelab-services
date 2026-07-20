@@ -1,0 +1,139 @@
+# Environment files
+*.env
+.env.*
+!.env.example
+!*.env.example
+
+# Logs
+logs/
+*.log
+**/logs/
+
+# Backup files
+*.backup
+*.bak
+backup/
+backups/
+
+# Secrets and certificates
+secrets/
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+**/secrets/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+**/tmp/
+**/temp/
+
+# OS specific files
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# IDE and Editor files
+# VSCodium/VSCode
+.vscode/
+*.code-workspace
+.history/
+
+# JetBrains
+.idea/
+*.iml
+*.iws
+
+# Sublime
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Cache and runtime
+cache/
+.cache/
+*.cache
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+**/cache/
+**/.cache/
+
+# Docker specific
+.dockerignore
+docker-compose.override.yml
+
+# Git specific
+*.orig
+*.rej
+*.patch
+
+# Authentication tokens
+*token*
+*auth*
+*.session
+
+# Test files
+test/
+tests/
+**/test/
+**/tests/
+*.test.*
+
+# Build artifacts
+dist/
+build/
+*.tar
+*.tar.gz
+*.zip
+*.rar
+
+# SSH keys
+*.ssh/
+id_rsa
+id_rsa.pub
+authorized_keys
+
+# VPN configs with keys
+**/wireguard/*.conf
+**/openvpn/*.ovpn
+
+# Sensitive configuration backups
+*_backup_*/
+*.dump
+*.sql
+
+# Captured network traffic
+*.pcap
+*.har
+
+# Accidental bind-mount data directories
+**/data/
+
+# AI tooling contians private information
+.claude/
+CLAUDE.md

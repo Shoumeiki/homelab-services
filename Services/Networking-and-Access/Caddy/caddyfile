@@ -1,0 +1,21 @@
+# Supplementary static Caddyfile for services on Unit-02, which
+# caddy-docker-proxy can't see since it only picks up label config from
+# containers on Unit-01's Docker host. Not currently mounted by compose.yaml —
+# if you wire this in, set DOMAIN and UNIT_02_IP in the Caddy container's
+# environment so Caddy's {$VAR} substitution can resolve them.
+
+jellyfin.{$DOMAIN} {
+    reverse_proxy {$UNIT_02_IP}:8096
+}
+
+syncthing.{$DOMAIN} {
+    reverse_proxy {$UNIT_02_IP}:8384
+}
+
+tdarr.{$DOMAIN} {
+    reverse_proxy {$UNIT_02_IP}:8265
+}
+
+minecraft.{$DOMAIN} {
+    reverse_proxy {$UNIT_02_IP}:25565
+}

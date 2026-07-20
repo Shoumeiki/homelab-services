@@ -1,0 +1,27 @@
+# Caddy - Reverse proxy with automatic HTTPS certificates
+# Host: Unit-01
+
+services:
+  caddy:
+    image: lucaslorentz/caddy-docker-proxy:ci-alpine
+    container_name: caddy
+    restart: unless-stopped
+    networks:
+      - proxy
+    ports:
+      - 80:80
+      - 443:443/tcp
+      - 443:443/udp
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ${DATA}/caddy:/data
+    environment:
+      - CADDY_INGRESS_NETWORKS=proxy
+      - CADDY_DOCKER_CADDYFILE_PATH=${CADDY_DOCKER_CADDYFILE_PATH}
+    labels:
+      caddy.email: ${CADDY_EMAIL}
+
+
+networks:
+  proxy:
+    external: true

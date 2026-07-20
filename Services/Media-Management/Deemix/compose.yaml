@@ -1,0 +1,14 @@
+services:
+  deemix:
+    image: ghcr.io/bambanah/deemix:latest
+    container_name: deemix
+    restart: unless-stopped
+    ports:
+      - 6595:6595
+    volumes:
+      - ${MEDIA}/music:/downloads
+      - ${DATA}/deemix/config:/config
+    environment:
+      - TZ=${TZ}
+      - PUID=${PUID}
+      - PGID=${PGID}

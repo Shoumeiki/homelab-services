@@ -1,0 +1,12 @@
+title = "gitleaks config for homelab-services"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholder values in example env files and docs"
+paths = [
+  '''.*\.env\.example$''',
+  '''README\.md$''',
+  '''docs/.*''',
+]

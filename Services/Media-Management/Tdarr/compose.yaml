@@ -1,0 +1,43 @@
+# Tdarr Server - Media Transcoding Orchestration Server
+# Host: Unit-02
+
+services:
+  tdarr:
+    image: ghcr.io/haveagitgat/tdarr:latest
+    container_name: tdarr
+    network_mode: bridge
+    ports:
+      - 8265:8265  # WebUI
+      - 8266:8266  # Server
+    volumes:
+      - ${DATA}/tdarr/server:/app/server
+      - ${DATA}/tdarr/configs:/app/configs
+      - ${DATA}/tdarr/logs:/app/logs
+      - ${MEDIA}/temp:/temp
+      - ${MEDIA}:/media
+    environment:
+      - TZ=${TZ}
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - UMASK_SET=002
+      - serverIP=${SERVERIP}
+      - serverPort=8266
+      - webUIPort=8265
+      - internalNode=true
+      - inContainer=true
+      - ffmpegVersion=7
+      - nodeName=${NODENAME}
+      - auth=false
+      - openBrowser=true
+      - maxLogSizeMB=10
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - NVIDIA_VISIBLE_DEVICES=all
+    devices:
+      - /dev/dri:/dev/dri
+    deploy:
+      resources:
+        reservations:
+          devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]

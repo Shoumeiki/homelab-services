@@ -1,0 +1,43 @@
+# Qbittorrent - Torrent Client with Mullvad VPN Protection
+# Host: Unit-01
+
+services:
+  qbittorrent:
+    image: binhex/arch-qbittorrentvpn:latest
+    container_name: qbittorrent
+    privileged: true
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    networks:
+      - proxy
+    ports:
+      - 8081:8081        # WebUI
+      - 58946:58946      # Torrenting
+      - 58946:58946/udp  # Torrenting UDP
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DATA}/qbittorrent/config:/config
+      - ${DOWNLOAD}:/data
+    environment:
+      - VPN_ENABLED=yes
+      - VPN_PROV=custom
+      - VPN_CLIENT=wireguard
+      - LAN_NETWORK=${LAN_NETWORK}
+      - NAME_SERVERS=1.1.1.1,1.0.0.1
+      - WEBUI_PORT=8081
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - UMASK=000
+      - DEBUG=false
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+      - net.ipv6.conf.all.disable_ipv6=1
+    labels:
+      labels:
+      caddy: qbittorrent.${DOMAIN}
+      caddy.reverse_proxy: "{{upstreams 8081}}"
+
+networks:
+  proxy:
+    external: true

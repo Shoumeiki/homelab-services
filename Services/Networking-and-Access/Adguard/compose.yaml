@@ -1,0 +1,28 @@
+# AdGuard - Network-wide ad blocking and DNS filtering
+# Host: Unit-01
+
+services:
+  adguard:
+    image: adguard/adguardhome:latest
+    container_name: adguard
+    hostname: adguard
+    restart: always
+    networks:
+      - proxy
+    ports:
+      - 53:53/tcp
+      - 53:53/udp
+      - 3000:3000/tcp
+      - 853:853/tcp
+    volumes:
+      - ${DATA}/adguard/work:/opt/adguardhome/work
+      - ${DATA}/adguard/conf:/opt/adguardhome/conf
+    environment:
+      - TZ=${TZ}
+    labels:
+      caddy: adguard.${DOMAIN}, dns.${DOMAIN}
+      caddy.reverse_proxy: "{{upstreams 3000}}"
+
+networks:
+  proxy:
+    external: true

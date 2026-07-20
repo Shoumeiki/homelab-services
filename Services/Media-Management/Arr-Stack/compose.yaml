@@ -1,0 +1,296 @@
+# *arr Stack - Media Management Stack Protected By Mullvad VPN Over Glutun
+# Host - Unit-01
+
+services:
+  gluetun:
+    image: qmcgaw/gluetun:latest
+    container_name: gluetun
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    networks:
+      proxy:
+      gluetun:
+        ipv4_address: ${ARR_STACK_IP}
+    ports:
+      - 9696:9696 # Prowlarr
+      - 8191:8191 # Byparr
+      - 7878:7878 # Radarr
+      - 8989:8989 # Sonarr
+      - 5055:5055 # Jellyseerr
+      - 6868:6868 # Profilarr
+      - 6767:6767 # Bazarr
+      - 8080:8080 # SANZBD
+
+    extra_hosts:
+      - "prowlarr:${ARR_STACK_IP}"
+      - "byparr:${ARR_STACK_IP}"
+      - "radarr:${ARR_STACK_IP}"
+      - "animeradarr:${ARR_STACK_IP}"
+      - "uhdradarr:${ARR_STACK_IP}"
+      - "sonarr:${ARR_STACK_IP}"
+      - "animesonarr:${ARR_STACK_IP}"
+      - "jellyseerr:${ARR_STACK_IP}"
+      - "lidarr:${ARR_STACK_IP}"
+      - "profilarr:${ARR_STACK_IP}"
+      - "bazarr:${ARR_STACK_IP}"
+      - "sabnzbd:${ARR_STACK_IP}"
+    environment:
+      - VPN_SERVICE_PROVIDER=${VPN_SERVICE_PROVIDER}
+      - VPN_TYPE=wireguard
+      - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY}
+      - WIREGUARD_ADDRESSES=${WIREGUARD_ADDRESSES}
+      - SERVER_CITIES=${SERVER_CITIES}
+      - FIREWALL_VPN_INPUT_PORTS=51820
+      - DOT=on # Enable DNS over TLS
+      - DNS_ADDRESS=1.1.1.1
+      # - DNS_VALID=true
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+      - net.ipv6.conf.all.disable_ipv6=1
+    labels:
+      caddy_0: prowlarr.${DOMAIN}
+      caddy_0.reverse_proxy: "{{upstreams 9696}}"
+      caddy_1: animeradarr.${DOMAIN}
+      caddy_1.reverse_proxy: "{{upstreams 7879}}"
+      caddy_2: profilarr.${DOMAIN}
+      caddy_2.reverse_proxy: "{{upstreams 6868}}"
+      caddy_3: nzbget.${DOMAIN}
+      caddy_3.reverse_proxy: "{{upstreams 6789}}"
+      caddy_4: uhdradarr.${DOMAIN}
+      caddy_4.reverse_proxy: "{{upstreams 7979}}"
+      caddy_5: animesonarr.${DOMAIN}
+      caddy_5.reverse_proxy: "{{upstreams 8987}}"
+      caddy_7: radarr.${DOMAIN}
+      caddy_7.reverse_proxy: "{{upstreams 7878}}"
+      caddy_8: sonarr.${DOMAIN}
+      caddy_8.reverse_proxy: "{{upstreams 8989}}"
+      caddy_9: lidarr.${DOMAIN}
+      caddy_9.reverse_proxy: "{{upstreams 8686}}"
+      caddy_10: bazarr.${DOMAIN}
+      caddy_10.reverse_proxy: "{{upstreams 6767}}"
+      caddy_11: jellyseerr.${DOMAIN}
+      caddy_11.reverse_proxy: "{{upstreams 5055}}"
+      caddy_12: sabnzbd.${DOMAIN}
+      caddy_12.reverse_proxy: "{{upstreams 8080}}"
+
+  # Indexer for All *arr Apps
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    restart: unless-stopped
+    network_mode: service:gluetun # use hostname prowlarr:9696
+    volumes:
+      - ${DATA}/prowlarr/config:/config
+      - ${DOWNLOAD}/prowlarr:/downloads
+    environment:
+      - TZ=${TZ}
+      - PUID=${PUID}
+      - PGID=${PGID}
+    depends_on:
+      gluetun:
+        condition: service_healthy
+
+  # Bypasses Cloudflare for Indexers
+  # byparr:
+  #   image: ghcr.io/thephaseless/byparr:latest
+  #   container_name: byparr
+  #   restart: unless-stopped
+  #   network_mode: service:gluetun # use hostname byparr:8191
+  #   depends_on:
+  #     gluetun:
+  #       condition: service_healthy
+
+  # Movie Management
+  radarr:
+    image: linuxserver/radarr:latest
+    container_name: radarr
+    restart: unless-stopped
+    network_mode: service:gluetun # use hostname radarr:7878
+    volumes:
+      - ${DATA}/radarr/config:/config
+      - ${DOWNLOAD}/radarr:/downloads
+      - ${MEDIA}/movies:/movies
+    environment:
+      - TZ=${TZ}
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - DOCKER_MODS=linuxserver/mods:radarr-striptracks
+    depends_on:
+      gluetun:
+        condition: service_healthy
+
+  # Anime Movie Management
+  # anime-radarr:
+  #   image: linuxserver/radarr:latest
+  #   container_name: anime-radarr
+  #   restart: unless-stopped
+  #   network_mode: service:gluetun # use hostname animeradarr:7879
+  #   volumes:
+  #     - ${DATA}/anime-radarr/config:/config
+  #     - ${DOWNLOAD}/anime-radarr:/downloads
+  #     - ${MEDIA}/anime-movies:/movies
+  #   environment:
+  #     - TZ=${TZ}
+  #     - PUID=${PUID}
+  #     - PGID=${PGID}
+  #     - DOCKER_MODS=linuxserver/mods:radarr-striptracks
+  #   depends_on:
+  #     gluetun:
+  #       condition: service_healthy
+
+  # UHD Movie Management
+  # uhd-radarr:
+  #   image: linuxserver/radarr:latest
+  #   container_name: uhd-radarr
+  #   restart: unless-stopped
+  #   network_mode: service:gluetun # use hostname uhdradarr:7979
+  #   volumes:
+  #     - ${DATA}/uhd-radarr/config:/config
+  #     - ${DOWNLOAD}/uhd-radarr:/downloads
+  #     - ${MEDIA}/uhd-movies:/movies
+  #   environment:
+  #     - TZ=${TZ}
+  #     - PUID=${PUID}
+  #     - PGID=${PGID}
+  #     - DOCKER_MODS=linuxserver/mods:radarr-striptracks
+  #   depends_on:
+  #     gluetun:
+  #       condition: service_healthy
+
+  # Series Management
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: sonarr
+    restart: unless-stopped
+    network_mode: service:gluetun # use hostname sonarr:8989
+    volumes:
+      - ${DATA}/sonarr/config:/config
+      - ${DOWNLOAD}/sonarr:/downloads
+      - ${MEDIA}/shows:/shows
+    environment:
+      - TZ=${TZ}
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - DOCKER_MODS=linuxserver/mods:radarr-striptracks
+    depends_on:
+      gluetun:
+        condition: service_healthy
+
+  # Anime Series Management
+  # anime-sonarr:
+  #   image: lscr.io/linuxserver/sonarr:latest
+  #   container_name: anime-sonarr
+  #   restart: unless-stopped
+  #   network_mode: service:gluetun # use hostname animesonarr:8987
+  #   volumes:
+  #     - ${DATA}/anime-sonarr/config:/config
+  #     - ${DOWNLOAD}/anime-sonarr:/downloads
+  #     - ${MEDIA}/anime:/shows
+  #   environment:
+  #     - TZ=${TZ}
+  #     - PUID=${PUID}
+  #     - PGID=${PGID}
+  #     - DOCKER_MODS=linuxserver/mods:radarr-striptracks
+  #   depends_on:
+  #     gluetun:
+  #       condition: service_healthy
+
+  # Request management for Jellyfin users
+  jellyseerr:
+    image: fallenbagel/jellyseerr:latest
+    container_name: jellyseerr
+    restart: unless-stopped
+    network_mode: service:gluetun # use hostname jellyseerr:5055
+    volumes:
+      - ${DATA}/jellyseerr/:/app/config
+    environment:
+      - TZ=${TZ}
+      - PUID=${PUID}
+      - PGID=${PGID}
+    depends_on:
+      gluetun:
+        condition: service_healthy
+
+  # Music Management
+  # lidarr:
+  #   image: lscr.io/linuxserver/lidarr:latest
+  #   container_name: lidarr
+  #   restart: unless-stopped
+  #   network_mode: service:gluetun # use hostname lidarr:8686
+  #   volumes:
+  #     - ${DATA}/lidarr/config:/config
+  #     - ${DOWNLOAD}/lidarr:/downloads
+  #     - ${MEDIA}/music:/music
+  #   environment:
+  #     - TZ=${TZ}
+  #     - PUID=${PUID}
+  #     - PGID=${PGID}
+  #   depends_on:
+  #     gluetun:
+  #       condition: service_healthy
+
+  # Custom Format and Profile Syncing
+  # profilearr: # Only run when necessary
+  #   image: santiagosayshey/profilarr:latest
+  #   container_name: profilarr
+  #   restart: unless-stopped
+  #   network_mode: service:gluetun # use hostname profilarr:6868
+  #   volumes:
+  #     - ${DATA}/profilarr/config:/config
+  #   environment:
+  #     - TZ=${TZ}
+  #     - PUID=${PUID}
+  #     - PGID=${PGID}
+  #   depends_on:
+  #     gluetun:
+  #       condition: service_healthy
+
+  # Subtitle Management
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:latest
+    container_name: bazarr
+    restart: unless-stopped
+    network_mode: service:gluetun # use hostname bazarr:6767
+    volumes:
+      - ${DATA}/bazarr/config:/config
+      - ${MEDIA}/:/media
+    environment:
+      - TZ=${TZ}
+      - PUID=${PUID}
+      - PGID=${PGID}
+    depends_on:
+      gluetun:
+        condition: service_healthy
+
+  # Usenet Downloader
+  sabnzbd:
+    image: lscr.io/linuxserver/sabnzbd:latest
+    container_name: sabnzbd
+    restart: unless-stopped
+    network_mode: service:gluetun # use hostname sabnzbd:8080
+    volumes:
+      - ${DATA}/sabnzbd:/config
+      - ${DOWNLOAD}:/downloads
+    environment:
+      - TZ=${TZ}
+      - PUID=${PUID}
+      - PGID=${PGID}
+    depends_on:
+      gluetun:
+        condition: service_healthy
+
+networks:
+  proxy:
+    external: true
+
+  gluetun:
+    name: gluetun
+    driver: macvlan
+    driver_opts:
+      parent: eth0
+    ipam:
+      config:
+        - subnet: ${MACVLAN_SUBNET}
+          gateway: ${MACVLAN_GATEWAY}
+          ip_range: ${MACVLAN_IP_RANGE}

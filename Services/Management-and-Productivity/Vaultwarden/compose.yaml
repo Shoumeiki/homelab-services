@@ -1,0 +1,24 @@
+# Vaultwarden - Self-hosted password manager
+# Host: Unit-01
+
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    hostname: vaultwarden
+    restart: unless-stopped
+    networks:
+      - proxy
+    ports:
+      - 127.0.0.1:8001:80
+    volumes:
+      - ${DATA}/vaultwarden:/data
+    environment:
+      - DOMAIN=https://vw.${DOMAIN}
+    labels:
+      caddy: vw.${DOMAIN}
+      caddy.reverse_proxy: "{{upstreams 80}}"
+
+networks:
+  proxy:
+    external: true
